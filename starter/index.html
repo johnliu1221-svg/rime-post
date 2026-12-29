@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>霜线驿站 · 雪线图册</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff4da;background:#102639;font:15px/1.5 "Microsoft YaHei UI",sans-serif}
+main{width:min(96%,960px,calc(149svh - 230px));margin:auto;padding:10px 0}
+header,footer,nav{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:21px;margin:0}small{color:#ffbd70;letter-spacing:1.2px;font-size:13px}
+button{font:inherit;color:inherit;background:#18394e;border:1px solid #608498;border-radius:7px;padding:5px 11px;cursor:pointer}
+button[aria-pressed=true]{background:#ffd197;color:#102638}
+#atlas{width:100%;aspect-ratio:960/644;overflow:hidden;position:relative;margin:9px 0;border-radius:14px}
+canvas{position:absolute;top:0;left:0;outline:none;touch-action:none}
+p{color:#b1cfd9;margin:7px 0}#data{color:#ffc780}
+@media(max-width:760px),(max-height:550px){main{width:96%}body,button{font-size:13px}nav{width:100%;gap:4px}button{padding:6px 5px}}
+</style></head>
+<body>
+<main>
+<header><h1>霜线驿站　<small>雪线图册</small></h1><nav id="days"></nav></header>
+<div id="atlas"></div>
+<footer><b id="tile">选择地块</b><span id="data"></span><button id="labels">坐标</button></footer>
+<p>用 1 至 5 查看每夜的风口，方向键或点击地块查看类型，C 切换坐标。图册仅供勘察，尚未实现建造、供电、物资和结局。</p>
+</main>
+<script src="vendor/phaser.min.js"></script><script src="atlas.js"></script><script src="scenery.js"></script><script src="ridge.js"></script>
+<script src="preview.js"></script>
+</body></html>
