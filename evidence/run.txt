@@ -1,0 +1,40 @@
+$ node tests/rules.cjs
+T01 R01 board and forecasts OK
+T02 R02 no diagonals, invalid operations are atomic OK
+T03 R02 powered path, alternative path and island OK
+T04 R03 gathering and action budget OK
+T05 R04 upgrade, tower and resource floors OK
+T06 R04 break, reconnect and dismantle OK
+T07 R05 storm union and protection snapshot OK
+T08 R05 unpowered structures still face weather OK
+T09 R06 shortages and independent supplies OK
+T10 R07 death beats rescue, all terminal states freeze OK
+T11 R08 history rejects overrun and retains redo after failure OK
+T12 R09 only the 23rd choice differs OK
+12 rule groups passed
+
+$ node tests/snow.cjs
+R02 R05 R06 R07 independent night checks: 81920 on 16384 boards
+One fence protects multiple cells: 91 nights with breaks: 10535 tower outages: 5315
+Results: {"play":48367,"rescue":312,"cold":23411,"marooned":9830}
+
+$ node tests/trips.cjs
+route 1 24 rescue 3 0 1 2 2
+route 2 24 marooned 3 0 1 2 0
+route 3 23 rescue 3 2 2 2 2
+route 4 25 rescue 3 0 2 2 2
+route 5 22 rescue 1 2 2 0 2
+route 6 10 marooned 3 3 1 2 0
+route 7 3 cold 0 0 1 0 0
+R08 R09 history: steps 131 nights 33 all prefixes, undo, redo OK
+Last day additional actions 0 legal 1 won 0 full health 0
+Last day additional actions 1 legal 27 won 1 full health 1
+Last day additional actions 2 legal 705 won 30 full health 14
+After command 22 the sole winning single action is *E3. Nine fence sites tested.
+
+$ node tests/browser.cjs
+R01 offline starter: five weather fronts, selection, axes OK
+R02 R03 R08 R10 all 49 tile centers, rapid keyboard input, dialogs and undo/redo OK
+R04-R10 mouse campaign, fork by undo, ledger, 7 read-only tours, explicit takeover, death and retry OK
+R10 touch emulation: 25 actions including two repairs, 390x844 and 844x390 layout, full health rescue OK
+Phaser 3.90.0, no page/console errors, no external requests
