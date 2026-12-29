@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e2231">
+<title>霜线驿站 · RIME POST</title>
+<link rel="stylesheet" href="post.css">
+</head>
+<body>
+<main id="post">
+<header>
+ <div class="brand">
+   <svg viewBox="0 0 72 68" aria-hidden="true"><path fill="#ffba6b" d="M36 1 68 19 68 49 36 67 4 49 4 19Z"/><path fill="#133447" d="M36 6 63 22 63 46 36 61 9 46 9 22Z"/><path fill="#e0f2ed" d="M11 42 26 19 34 31 43 15 62 44 49 37 44 27 39 35 43 43 27 29 22 38Z"/><path fill="#ffad59" d="M22 45 34 36 47 45 44 45 44 50 24 50 24 45Z"/></svg>
+   <div><h1>霜线驿站</h1><small>RIME POST</small></div>
+ </div>
+ <div id="weather" aria-label="五夜天气预报"></div>
+ <div class="nav"><button id="book">夜报</button><button id="guide">玩法</button></div>
+</header>
+<div class="layout">
+ <section class="field">
+  <div id="ridge"></div>
+  <button class="axes" id="names" aria-pressed="false">坐标</button>
+  <div class="map-legend">
+   <span><i></i>可作业</span><span><i></i>今夜风口</span><span><i></i>供电</span>
+  </div>
+  <div class="daymark"><span id="day">01</span><div><small>DAY / 05</small><b id="temp">初雪</b></div></div>
+  <div class="map-right" id="banner" hidden></div>
+  <div id="ending" hidden><div><small id="result-tag"></small><h2 id="result"></h2><p id="explain"></p><div class="line"><button id="look">查看地图</button><button id="retry">退回一步</button><button id="again" class="solid">重开</button></div></div></div>
+ </section>
+ <aside>
+  <section class="totals">
+   <div class="between"><h2>物资储备</h2><span id="hearts" aria-label="体力"></span></div>
+   <div class="resources">
+    <div><svg viewBox="0 0 40 40"><path fill="#af6939" d="m1 21 22-16 10 12L11 34Z"/><path fill="#ed9551" d="m4 19 20-15 7 4-21 15Z"/><ellipse cx="9" cy="27" rx="7" ry="8" fill="#ffd486"/><ellipse cx="9" cy="27" rx="3.8" ry="4.4" fill="#ac6137"/><path fill="#cf7d43" d="m13 25 18-14 8 8-16 17Z"/><ellipse cx="20" cy="30" rx="6.5" ry="7" fill="#ffcb76"/><circle cx="20" cy="30" r="3.5" fill="#b1653f"/></svg><span>木材</span><b id="wood">4</b></div>
+    <div><svg viewBox="0 0 40 40"><path fill="#1a879a" d="m2 28 4-15 12-10 9 11 9-1 2 16-19 9Z"/><path fill="#60e5e3" d="m6 13 12-10 9 11-10 6Z"/><path fill="#cffaf4" d="m6 13 12-10-2 9-8 7Z"/><path fill="#34b6cd" d="m17 20 10-6-3 21-6 3Z"/><path fill="#81e8ee" d="m24 30 2-11 9-6 2 5Z"/></svg><span>铁料</span><b id="iron">1</b></div>
+    <div><svg viewBox="0 0 40 40"><path fill="#cd8029" d="m2 11 18 8 18-8v18l-18 9-18-9Z"/><path fill="#ffcd69" d="m2 11 18-9 18 9-18 9Z"/><path fill="#965632" d="M20 20 38 11 38 29 20 38Z"/><path fill="none" stroke="#fff5cc" stroke-width="5" d="M11 33V16l18-9"/></svg><span>口粮</span><b id="food">1</b></div>
+   </div>
+   <div class="between bar"><span>今日行动 <b id="ap">4</b></span><div id="ticks"><i></i><i></i><i></i><i></i></div><span>亮塔 <b id="on">0 / 2</b></span></div>
+  </section>
+  <section class="tile">
+   <div class="between"><h2><em id="mark">C4</em> <span id="kind">松林</span></h2><span class="caption" id="state"></span></div>
+   <p id="detail"></p>
+   <button class="solid" id="apply"><span id="verb">采伐</span><span id="price"></span></button>
+   <div class="line"><button id="shield">雪篱　−2 木</button><button id="remove">撤除</button></div>
+  </section>
+  <section class="forecast">
+   <div class="between"><h2 id="tonight">今夜预估</h2><span id="expense"></span></div>
+   <div class="between risks"><span>体力 <b id="health"></b></span><span>断栈 <b id="broken"></b></span><span>亮塔 <b id="lights"></b></span></div>
+   <p id="danger"></p>
+   <button class="night" id="night">入夜 <kbd>N</kbd></button>
+  </section>
+ </aside>
+</div>
+<footer>
+ <p id="notice" aria-live="polite"></p>
+ <nav id="live"><button id="undo">撤回</button><button id="redo">前进</button><button id="routes">路线对照</button><button id="reset">重开</button></nav>
+ <nav id="tour" hidden><button id="prev">上一步</button><button id="next">下一步</button><button id="end">末步</button><button id="take">接手</button><button id="exit">退出</button></nav>
+</footer>
+</main>
+<dialog id="pop">
+ <button id="dismiss" aria-label="关闭">×</button>
+ <small id="tag"></small><h2 id="heading"></h2><div id="content"></div>
+ <div class="pop-controls"><button id="cancel">取消</button><button class="solid" id="ok">确认</button></div>
+</dialog>
+<template id="manual">
+<p>搜救机第五夜经过。活过五夜，且最后一场雪过后，D1 和 G4 两座信号塔都能连到 D4 暖房，才能获救。无需手动移动队员。</p>
+<h3>先把木栈铺出暖房</h3>
+<p>每天 4 次行动。点地图再点右侧操作，一次花 1 行动。只能在通电格或其上下左右邻格作业。采林得 4 木，开矿得 3 铁，取箱得 3 粮。资源采完变成空地。试试先采伐 C4，在 D3 取粮后原地铺木栈，再去 E4 采矿。</p>
+<p>空地花 1 木铺栈，木栈花 1 铁永久加固。遗址花 1 木 2 铁建塔。只有暖房、栈道与塔沿四邻传电。金线是电路，暗塔不计。断栈花 1 木修成木栈，撤除栈道或雪篱无返还。</p>
+<h3>每夜先看预报</h3>
+<p>橙色风口会吹断木栈。铁栈和塔不怕风雪，但断电后仍不能传电。空地花 2 木建雪篱，它会挡住同一夜四邻所有受袭的木栈，然后消失。没有挡到风雪的雪篱继续保留。雪篱本身不导电。</p>
+<p>每晚消耗预报注明的木材和 1 粮，每缺一份扣 2 体力，归零立刻失败。剩余行动不跨日。入夜前会列出实际后果，可取消。夜报可查看前几晚的受袭、消耗和亮塔记录。</p>
+<h3>操作与复查</h3>
+<p>方向键或 WASD 选格，Enter 作业，Q 建雪篱，X 撤除，N 入夜，Z 撤回，Y 前进，H 玩法，L 夜报，V 路线，C 坐标，R 重开。对话框按 Esc 取消。窄屏可点选地图和按钮。</p>
+<p>路线对照在副本中播放，退出回到自己的现场。确认接手才会替换本局。撤回后成功执行新操作会改写后续记录。所有进度留在当前页面，刷新后清空。</p>
+</template>
+<script src="vendor/phaser.min.js"></script><script src="atlas.js"></script><script src="scenery.js"></script><script src="ridge.js"></script>
+<script src="shelter.js"></script><script src="paths.js"></script><script src="station.js"></script>
+</body></html>
